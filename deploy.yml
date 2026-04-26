@@ -1,0 +1,21 @@
+- name: 部署到伺服器
+  hosts: servers
+  tasks:
+    - name: 建立應用程式資料夾
+      file:
+        path: /opt/myapp
+        state: directory
+
+    - name: 部署共用設定檔
+      copy:
+        src: "{{ artifacts_path }}/configs/app.conf"
+        dest: /opt/myapp/app.conf
+
+    - name: 部署 server 專屬設定檔
+      copy:
+        src: "{{ server_config_path }}/config.yml"
+        dest: /opt/myapp/config.yml
+
+    - name: 確認部署完成
+      debug:
+        msg: "{{ inventory_hostname }} 部署完成！"
